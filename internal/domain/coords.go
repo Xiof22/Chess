@@ -1,11 +1,59 @@
 package domain
 
-import "fmt"
+import (
+	"fmt"
+	"errors"
+	"strconv"
+)
 
 type Coords struct {
 	X int
 	Y int
 }
+
+func NewCoordsFromString(str string) (Coords, error) {
+	var coords Coords
+        if len(str) != 2 {
+                return coords, errors.New("Invalid coordinates")
+        }
+
+        row, column := string(str[1]), string(str[0])
+
+        switch column {
+
+                case "A", "a" :
+                        coords.X = 0
+
+                case "B", "b" :
+                        coords.X = 1
+
+                case "C", "c" :
+                        coords.X = 2
+
+                case "D", "d" :
+                        coords.X = 3
+
+                case "E", "e" :
+                        coords.X = 4
+
+                case "F", "f" :
+                        coords.X = 5
+
+                case "G", "g" :
+                        coords.X = 6
+
+                case "H", "h" :
+                        coords.X = 7
+
+                default :
+                        return coords, errors.New("Unexpected column")
+        }
+
+        y, err := strconv.Atoi(row)
+        coords.Y = y - 1
+        return coords, err
+}
+
 
 func (c Coords) String() string {
 	var x string

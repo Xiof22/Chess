@@ -219,7 +219,7 @@ func (g *Game) isExposed(position domain.Coords) bool {
 		if i == 0 { continue }
 
 		for j := -2 ; j <=2 ; j++ {
-			if j == 0 || i == j { continue }
+			if j == 0 || i == j || i == -j{ continue }
 
 			coords.X = position.X + i
 			coords.Y = position.Y + j
